@@ -1,5 +1,5 @@
-from textnode import TextNode
-from textnode import TextType
+from textnode import TextNode, TextType
+from htmlnode import HTMLNode
 
 def main():
     print("# hello world")
