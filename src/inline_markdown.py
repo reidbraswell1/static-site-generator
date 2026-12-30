@@ -81,7 +81,7 @@ def split_nodes_image(old_nodes: list[TextNode]) -> list[TextNode]:
             remaining_text = remaining_text[image_start + len(image_markdown):]
 
         if remaining_text:
-           new_nodes.append(TextNode(remaining_text, TEXT))
+           new_nodes.append(TextNode(remaining_text, TextType.TEXT))
 
     return new_nodes
 
@@ -124,3 +124,21 @@ def split_nodes_link(old_nodes: list[TextNode]) -> list[TextNode]:
 
     return new_nodes
 
+def text_to_textnodes(text: str) -> list[TextNode]:
+    delimiters = ["**", "_", "`"]
+    results = [TextNode(text, TextType.TEXT)]
+    for delimiter in delimiters:
+        match delimiter:
+            case "**":
+                text_type = TextType.BOLD
+            case "_":
+                text_type = TextType.ITALIC
+            case "`":
+                text_type = TextType.CODE
+            case _:
+                raise ValueError(f"Unknown delimiter {delimiter}")
+        results = split_nodes_delimiter(results, delimiter, text_type)
+    results = split_nodes_image(results)
+    results = split_nodes_link(results)
+    print(f"\nfinal results={results}\n")
+    return results
