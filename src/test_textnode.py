@@ -122,10 +122,8 @@ class TestTextNodeToHTMLNode(unittest.TestCase):
     def test_image(self):
         node = TextNode("Image Alt Text", TextType.IMAGE, "https://www.boot.dev/img/bootdev-logo-full-240.webp")
         html_node = text_node_to_html_node(node)
-        print(f"debug={html_node.to_html()}")
         self.assertEqual(html_node.tag, "img")
         self.assertEqual(html_node.value, "")
-        print(f"debug={html_node.to_html()}")
         self.assertEqual(html_node.to_html(), '<img src="https://www.boot.dev/img/bootdev-logo-full-240.webp" alt="Image Alt Text"></img>')
 
 
